@@ -204,7 +204,7 @@ img { max-width: 100%; }
 .btn.small { padding: 5px 13px; font-size: 15px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .chip { display: inline-block; padding: 2px 9px; font: 600 14px var(--font-mono); background: var(--c, var(--surface-2)); color: var(--fix-ink); border: 2px solid var(--fix-ink); border-radius: 6px; }
-.pill { display: inline-block; padding: 1px 10px; font: 600 13px var(--font-mono); background: var(--surface); color: var(--fix-ink); border: 2px solid var(--fix-ink); border-radius: 999px; }
+.pill { display: inline-block; padding: 1px 10px; font: 600 13px var(--font-mono); background: #fff; color: var(--fix-ink); border: 2px solid var(--fix-ink); border-radius: 999px; }
 .pill.shipped { background: var(--mint); }
 .pill.building { background: var(--lemon); }
 .pill.paused { background: var(--pink); }
@@ -489,8 +489,8 @@ button.card:hover { box-shadow: 8px 8px 0 var(--fix-ink); }
 dialog.modal { width: min(680px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; background: var(--surface); color: var(--ink); border: 2.5px solid var(--line); border-radius: 14px; box-shadow: 10px 10px 0 var(--shadow); overflow: auto; }
 dialog.modal::backdrop { background: rgba(15, 11, 24, 0.55); }
 .modal .win-bar { position: sticky; top: 0; justify-content: space-between; }
-.modal .close { padding: 2px 12px; background: var(--surface); color: var(--fix-ink); border: 2px solid var(--fix-ink); border-radius: 999px; font: 700 14px var(--font-mono); }
-.modal .close:hover { background: var(--tang); }
+.modal .close { padding: 3px 13px; background: #fff; color: var(--fix-ink); border: 2px solid var(--fix-ink); border-radius: 999px; font: 700 14px var(--font-mono); box-shadow: 2px 2px 0 var(--fix-ink); transition: background 0.15s, translate 0.15s; }
+.modal .close:hover { background: var(--mint); translate: 0 -1px; }
 .modal-body { padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; }
 .modal-body h2 { font: 800 clamp(28px, 5vw, 38px) / 1 var(--font-display); letter-spacing: -0.03em; }
 .modal-body .row { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -581,7 +581,7 @@ dialog.modal.wide { width: min(940px, calc(100% - 32px)); }
 .prow .tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .tool { padding: 4px 10px; background: var(--surface-2); border: 2px solid var(--line); border-radius: 8px; font: 700 14px var(--font-mono); }
 .tool:hover { background: var(--lemon); color: var(--fix-ink); }
-.tool.danger:hover { background: var(--tang); }
+.tool.danger:hover { background: var(--lemon); color: var(--fix-ink); }
 .tool:disabled { opacity: 0.35; cursor: not-allowed; }
 .panel { position: sticky; top: 16px; padding: 20px; background: var(--surface); border: 2.5px solid var(--line); border-radius: 14px; box-shadow: 6px 6px 0 var(--shadow); }
 .panel h2 { font: 800 24px var(--font-display); margin-bottom: 14px; }
