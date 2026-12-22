@@ -393,7 +393,7 @@ export default function AdminApp({
                   <div className="field">
                     <label htmlFor="f-cover">Cover image</label>
                     <div className="cover-row">
-                      <input id="f-cover" type="url" placeholder="Paste a link, or upload" value={draft.cover} onChange={(e) => set("cover", e.target.value)} />
+                      <input id="f-cover" type="text" inputMode="url" placeholder="Paste a link, or upload" value={draft.cover} onChange={(e) => set("cover", e.target.value)} />
                       <button className="btn small" type="button" onClick={() => fileRef.current?.click()}>Upload</button>
                       <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="sr" tabIndex={-1} aria-label="Choose a cover image" onChange={(e) => upload(e.target.files?.[0])} />
                     </div>
@@ -461,7 +461,7 @@ export default function AdminApp({
             <div className="field">
               <label htmlFor="s-rimg">Resume screenshot (shown on the site, visitors can zoom it)</label>
               <div className="cover-row">
-                <input id="s-rimg" type="url" placeholder="Upload a screenshot, or paste an image link" value={settings.resumeImage} onChange={(e) => setSettings({ ...settings, resumeImage: e.target.value })} />
+                <input id="s-rimg" type="text" inputMode="url" placeholder="Upload a screenshot, or paste an image link" value={settings.resumeImage} onChange={(e) => setSettings({ ...settings, resumeImage: e.target.value })} />
                 <button className="btn small" type="button" disabled={!dbReady} onClick={() => resumeImgRef.current?.click()}>Upload</button>
                 <input ref={resumeImgRef} type="file" accept="image/png,image/jpeg,image/webp" className="sr" tabIndex={-1} aria-label="Choose a resume screenshot" onChange={(e) => uploadResumeImage(e.target.files?.[0])} />
               </div>
@@ -473,7 +473,7 @@ export default function AdminApp({
             <div className="field">
               <label htmlFor="s-cv">Resume file (the PDF people download)</label>
               <div className="cover-row">
-                <input id="s-cv" type="url" placeholder="Upload a PDF, or paste a Google Drive link" value={settings.resumeUrl} onChange={(e) => setSettings({ ...settings, resumeUrl: e.target.value })} />
+                <input id="s-cv" type="text" inputMode="url" placeholder="Upload a PDF, or paste a Google Drive link" value={settings.resumeUrl} onChange={(e) => setSettings({ ...settings, resumeUrl: e.target.value })} />
                 <button className="btn small" type="button" disabled={!dbReady} onClick={() => resumePdfRef.current?.click()}>Upload PDF</button>
                 <input ref={resumePdfRef} type="file" accept="application/pdf" className="sr" tabIndex={-1} aria-label="Choose your resume PDF" onChange={(e) => uploadResumePdf(e.target.files?.[0])} />
               </div>

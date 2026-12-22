@@ -91,7 +91,8 @@ function str(v: unknown, max: number): string {
 function safeUrl(v: unknown): string {
   const s = str(v, 500);
   if (!s) return "";
-  if (s.startsWith("/api/img/") || s.startsWith("/api/file/")) return s;
+  // Files on this site, like /projects/acutrack.jpg or uploads under /api/img/.
+  if (/^\/(?!\/)[\w\-./%]*$/.test(s) && !s.includes("..")) return s;
   return /^https?:\/\//i.test(s) ? s : "";
 }
 
