@@ -35,7 +35,7 @@ export const SEED_PROJECTS: Seed[] = [
     order: 1,
   },
   {
-    title: "CareerGPS",
+    title: "CareerGPS AI",
     slug: "careergps",
     summary: "A career guidance platform that gives students a route, not a list.",
     description:
