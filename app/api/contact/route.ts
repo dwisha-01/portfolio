@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb, hasDb } from "@/lib/db";
+import { SITE } from "@/lib/site";
 
 // Best-effort limit: 5 messages per hour per visitor address (resets when the server restarts).
 const hits = new Map<string, number[]>();
@@ -33,7 +34,15 @@ export async function POST(req: Request) {
     // Local preview without a database.
     return NextResponse.json({ ok: true, demo: true });
   }
-  const db = await getDb();
-  await db.collection("messages").insertOne({ email, message, read: false, createdAt: new Date() });
+  try {
+    const db = await getDb();
+    await db.collection("messages").insertOne({ email, message, read: false, createdAt: new Date() });
+  } catch (err) {
+    console.error("Saving contact message failed", err);
+    return NextResponse.json(
+      { error: `Couldn't send that right now. Please email me directly at ${SITE.email}.` },
+      { status: 503 },
+    );
+  }
   return NextResponse.json({ ok: true });
 }

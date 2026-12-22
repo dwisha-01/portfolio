@@ -36,7 +36,7 @@ async function api<T>(url: string, method: string, body?: unknown): Promise<T> {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const json = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) throw new Error(json.error || "Request failed");
+  if (!res.ok) throw new Error(json.error || `Request failed (error ${res.status}). Reload the page to see if there is a database problem.`);
   return json;
 }
 
@@ -60,11 +60,13 @@ export default function AdminApp({
   initialMessages,
   initialSettings,
   dbReady,
+  dbError,
 }: {
   initialProjects: Project[];
   initialMessages: Message[];
   initialSettings: Settings;
   dbReady: boolean;
+  dbError?: string;
 }) {
   const [tab, setTab] = useState<Tab>("projects");
   const [projects, setProjects] = useState(initialProjects);
@@ -265,10 +267,15 @@ export default function AdminApp({
           <button className="btn small" type="button" onClick={logout}>Log out</button>
         </div>
 
-        {!dbReady && (
+        {!dbReady && !dbError && (
           <div className="notice">
             MongoDB is not connected yet, so changes can&apos;t be saved. Add <code>MONGODB_URI</code> to your environment
             variables and redeploy. The README has the 3-minute steps.
+          </div>
+        )}
+        {dbError && (
+          <div className="notice">
+            <b>Database problem:</b> {dbError} Nothing can be saved until this is fixed. After fixing it, reload this page.
           </div>
         )}
 
